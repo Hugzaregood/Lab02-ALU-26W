@@ -1,11 +1,11 @@
 //=========================================================================
 // Name & Email must be EXACTLY as in Gradescope roster!
-// Name: 
-// Email: 
+// Name: Nicholas Castellanos
+// Email: ncast094@ucr.edu
 // 
-// Assignment name: 
-// Lab section: 
-// TA: 
+// Assignment name: Lab 2 - ALU
+// Lab section: 021
+// TA: Allan Knight
 // 
 // I hereby certify that I have not received assistance on this assignment,
 // or used code, from ANY outside source other than the instruction team
@@ -49,7 +49,28 @@ module alu (
 // --------------------------------------------------------- 
 
 always @(alu_control or A or B) begin
-    // Put our code here
-end 
+    // Default outputs
+    result = {`WORD_SIZE{1'b0}};
+    zero = 1'b0;
+
+    case (alu_control)
+        `ALU_AND:      result = A & B;
+        `ALU_OR:       result = A | B;
+        `ALU_ADD:      result = $signed(A) + $signed(B);
+        `ALU_SUBTRACT: result = $signed(A) - $signed(B);
+        `ALU_LESS_THAN: begin
+            // signed set-less-than: result = 1 if A < B else 0
+            result = ($signed(A) < $signed(B)) ? {{(`WORD_SIZE-1){1'b0}}, 1'b1} : {`WORD_SIZE{1'b0}};
+        end
+        `ALU_NOR:      result = ~(A | B);
+        default:       result = {`WORD_SIZE{1'b0}};
+    endcase
+
+    // zero flag
+    if (result == {`WORD_SIZE{1'b0}})
+        zero = 1'b1;
+    else
+        zero = 1'b0;
+end
 
 endmodule

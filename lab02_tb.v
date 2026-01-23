@@ -1,11 +1,11 @@
 //=========================================================================
 // Name & Email must be EXACTLY as in Gradescope roster!
-// Name: 
-// Email: 
+// Name: Nicholas Castellanos
+// Email: ncast094@ucr.edu
 // 
-// Assignment name: 
-// Lab section: 
-// TA: 
+// Assignment name: Lab 2 - ALU
+// Lab section: 021
+// TA: Allan Knight
 // 
 // I hereby certify that I have not received assistance on this assignment,
 // or used code, from ANY outside source other than the instruction team
@@ -118,7 +118,91 @@ module myalu_tb;
         $write("\tTest Case 1: And ... ");
         test_case(2, 6'h24, 32'h1111, 32'hffff, 1'b0, 32'h1111);
 
-        // Copy the code above and change params to do tests from table        
+        // Copy the code above and change params to do tests from table 
+        // Test Case 2: AND (zero)
+        $write("\tTest Case 2: And (zero) ... ");
+        test_case(2'b10, 6'h24, 32'h0000, 32'hffff, 1'b1, 32'h0000);
+
+        // Test Case 3: OR
+        $write("\tTest Case 3: Or ... ");
+        test_case(2'b10, 6'h25, 32'h1111, 32'hffff, 1'b0, 32'hffff);
+
+        // Test Case 4: OR (zero)
+        $write("\tTest Case 4: Or (zero) ... ");
+        test_case(2'b10, 6'h25, 32'h0000, 32'h0000, 1'b1, 32'h0000);
+
+        // Test Case 5: ADD
+        $write("\tTest Case 5: Add ... ");
+        test_case(2'b10, 6'h20, 32'h0001, 32'hffff, 1'b0, 32'h00010000);
+
+        // Test Case 6: ADD
+        $write("\tTest Case 6: Add ... ");
+        test_case(2'b10, 6'h20, 32'h1111, 32'hffff, 1'b0, 32'h00011110);
+
+        // Test Case 7: ADD (zero)
+        $write("\tTest Case 7: Add (zero) ... ");
+        test_case(2'b10, 6'h20, 32'h0001, 32'hffffffff, 1'b1, 32'h00000000);
+
+        // Test Case 8: ADD (neg result)
+        $write("\tTest Case 8: Add (neg) ... ");
+        test_case(2'b10, 6'h20, 32'h0001, 32'hfffffffe, 1'b0, 32'hffffffff);
+
+        // Test Case 9: SUB
+        $write("\tTest Case 9: Sub ... ");
+        test_case(2'b10, 6'h22, 32'h0001, 32'hffffffff, 1'b0, 32'h00000002);
+
+        // Test Case 10: SUB
+        $write("\tTest Case 10: Sub ... ");
+        test_case(2'b10, 6'h22, 32'hffffffff, 32'h0001, 1'b0, 32'hfffffffe);
+
+        // Test Case 11: SUB (zero)
+        $write("\tTest Case 11: Sub (zero) ... ");
+        test_case(2'b10, 6'h22, 32'hffffffff, 32'hffffffff, 1'b1, 32'h00000000);
+
+        // Test Case 12: SUB (zero)
+        $write("\tTest Case 12: Sub (zero) ... ");
+        test_case(2'b10, 6'h22, 32'h0001, 32'h0001, 1'b1, 32'h00000000);
+
+        // Test Case 13: SLT (equal -> 0)
+        $write("\tTest Case 13: SLT (eq) ... ");
+        test_case(2'b10, 6'h2A, 32'h0002, 32'h0002, 1'b1, 32'h00000000);
+
+        // Test Case 14: SLT (A>B -> 0)
+        $write("\tTest Case 14: SLT (A>B) ... ");
+        test_case(2'b10, 6'h2A, 32'h0002, 32'h0001, 1'b1, 32'h00000000);
+
+        // Test Case 15: SLT (A<B -> 1)
+        $write("\tTest Case 15: SLT (A<B) ... ");
+        test_case(2'b10, 6'h2A, 32'h0001, 32'h0002, 1'b0, 32'h00000001);
+
+        // Test Case 16: SLT (signed: -1 < 1 -> 1)
+        $write("\tTest Case 16: SLT (-1<1) ... ");
+        test_case(2'b10, 6'h2A, 32'hffffffff, 32'h0001, 1'b0, 32'h00000001);
+
+        // Test Case 17: SLT (signed: 1 < -1 -> 0)
+        $write("\tTest Case 17: SLT (1<-1) ... ");
+        test_case(2'b10, 6'h2A, 32'h0001, 32'hffffffff, 1'b1, 32'h00000000);
+
+        // Test Case 18: NOR
+        $write("\tTest Case 18: NOR ... ");
+        test_case(2'b10, 6'h27, 32'h1111, 32'hffff, 1'b0, 32'hffff0000);
+
+        // Test Case 19: NOR (all ones)
+        $write("\tTest Case 19: NOR (all1) ... ");
+        test_case(2'b10, 6'h27, 32'h0000, 32'h0000, 1'b0, 32'hffffffff);
+
+        // Test Case 20: LW/SW style (alu_op=00 => ADD)
+        $write("\tTest Case 20: alu_op=00 (ADD) ... ");
+        test_case(2'b00, 6'h27, 32'h0001, 32'hffff, 1'b0, 32'h00010000);
+
+        // Test Case 21: BEQ style (alu_op=01 => SUB)
+        $write("\tTest Case 21: alu_op=01 (SUB) ... ");
+        test_case(2'b01, 6'h2A, 32'hffff, 32'h0001, 1'b0, 32'h0000fffe);
+
+        // Test Case 22: BEQ style (SUB -> zero)
+        $write("\tTest Case 22: alu_op=01 (SUB zero) ... ");
+        test_case(2'b01, 6'h24, 32'h0001, 32'h0001, 1'b1, 32'h00000000);
+       
 
         // -------------------------------------------------------
         // End testing
